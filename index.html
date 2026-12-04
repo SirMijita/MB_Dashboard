@@ -558,7 +558,7 @@ no:'<svg viewBox="0 0 48 48" fill="none" stroke="#ff5d6c" stroke-width="3" strok
 function repFit(){const g=document.getElementById("repg");if(!g)return;const f=g.querySelector(".rm");if(!f){g.style.maxHeight="";return}g.style.maxHeight="";const h=f.offsetHeight;if(h>0)g.style.maxHeight=(h+2)+"px"}
 window.addEventListener("resize",()=>{try{repFit()}catch(e){}});
 function repDraw(){
-const R=document.getElementById("rep"),show_=PROF!=="mijita"&&PROF!=="x"&&PROF!=="";R.hidden=!show_;if(!show_)return;
+const R=document.getElementById("rep"),show_=PROF!=="x"&&PROF!=="";R.hidden=!show_;if(!show_)return;const MJ=PROF==="mijita";
 const p=PROFS[PROF]||"Perfil",now=new Date(),curK=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0"),NM=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const prof={};const mk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
 (AP||[]).forEach(r=>{if(!apDone(r))return;const d=apDate(r[13]);if(!d)return;const k=mk(d);prof[k]=(prof[k]||0)+apN(r[16])});
@@ -566,15 +566,16 @@ const L={};(LQ||[]).forEach(r=>{if(r&&/^\d{4}-\d{2}$/.test(String(r[0]||"")))L[r
 const set={};set[curK]=1;Object.keys(prof).forEach(k=>set[k]=1);Object.keys(L).forEach(k=>set[k]=1);
 const ks=Object.keys(set).sort().reverse(),e=v=>rf(Math.round(v*100)/100);
 const card=(cls,ic,l,v,s)=>'<div class="rc '+cls+'"><span class="ic">'+REP_IC[ic]+'</span><div class="tx"><span class="l">'+l+'</span><b>'+v+'</b><span class="s">'+s+'</span></div></div>';
-document.getElementById("repg").innerHTML=ks.map(k=>{const t=prof[k]||0,base=Math.max(t,0),own=base*.4,l=L[k],done=!!(l&&/^liquidad/.test(l.est)),mn=NM[+k.slice(5)-1]+" "+k.slice(0,4);
+document.getElementById("repg").innerHTML=ks.map(k=>{const t=prof[k]||0,base=Math.max(t,0),own=base*(MJ?.8:.4),l=L[k],done=!!(l&&/^liquidad/.test(l.est)),mn=NM[+k.slice(5)-1]+" "+k.slice(0,4);
 const due=e(own),imp=l&&l.imp!==""&&l.imp!=null?e(apN(l.imp)):due;
-return '<div class="rm"><div class="rmh"><b>'+mn+(k===curK?' · mes actual':'')+'</b><span>Beneficio del mes: <b class="'+rc(t)+'">'+rf(t,1)+'</b></span></div><div class="rrow">'
-+card("g","cap","Beneficio de "+escH(p),e(own),"40 %")
+return '<div class="rm"><div class="rmh"><b>'+mn+(k===curK?' · mes actual':'')+'</b><span>Beneficio del mes: <b class="'+rc(t)+'">'+rf(t,1)+'</b></span></div><div class="rrow"'+(MJ?' style="grid-template-columns:1fr 1fr"':'')+'>'
++(MJ?card("","boss","Beneficio de Mijita",e(own),"80 %")+card("h","thief","Hospitales y carreteras",e(base*.2),"20 %")
+:card("g","cap","Beneficio de "+escH(p),e(own),"40 %")
 +card("","boss","Beneficio de Mijita",e(own),"40 %")
 +card("h","thief","Hospitales y carreteras",e(base*.2),"20 %")
-+card(done?"lq ok":"lq no",done?"ok":"no","Liquidado",done?imp:due,done?("Cobrado"+(l.fec?" el "+escH(l.fec):"")):(base>0?"Pendiente de cobro":"Sin beneficio que cobrar"))
++card(done?"lq ok":"lq no",done?"ok":"no","Liquidado",done?imp:due,done?("Cobrado"+(l.fec?" el "+escH(l.fec):"")):(base>0?"Pendiente de cobro":"Sin beneficio que cobrar")))
 +'</div></div>'}).join("");
-repFit();document.getElementById("repf").textContent="Reparto del beneficio de cada mes de "+p+": 40 % para "+p+", 40 % para Mijita y 20 % para Hacienda. El mes actual siempre arriba; desliza hacia abajo para ver los meses anteriores. «Liquidado» está en rojo hasta que se anota en la hoja que "+p+" ha pagado la parte de Mijita. Beneficio por fecha de liquidación; los bonos y ajustes no cuentan. Si un mes va en pérdidas no se reparte nada."}
+repFit();document.getElementById("repf").textContent=MJ?"Reparto del beneficio de cada mes de Mijita: 80 % para Mijita y 20 % para Hacienda. El mes actual siempre arriba; desliza hacia abajo para ver los meses anteriores. Beneficio por fecha de liquidación; los bonos y ajustes no cuentan. Si un mes va en pérdidas no se reparte nada.":"Reparto del beneficio de cada mes de "+p+": 40 % para "+p+", 40 % para Mijita y 20 % para Hacienda. El mes actual siempre arriba; desliza hacia abajo para ver los meses anteriores. «Liquidado» está en rojo hasta que se anota en la hoja que "+p+" ha pagado la parte de Mijita. Beneficio por fecha de liquidación; los bonos y ajustes no cuentan. Si un mes va en pérdidas no se reparte nada."}
 function rsExtra(){try{
 const now=new Date(),y=now.getFullYear(),mo=now.getMonth(),nd=new Date(y,mo+1,0).getDate(),NM=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const day=new Array(nd).fill(0);let n=0;
