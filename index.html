@@ -212,9 +212,9 @@ body.lector #dc-ag{display:none}
 <div class="tools" id="wnav"></div>
 <div class="tw wscroll"><table class="atb wtb"><thead><tr id="wth"></tr><tr id="wth2"></tr></thead><tbody id="wtb"></tbody></table></div>
 <div id="wchk"></div><div class="foot" style="margin:6px 0 22px">Apuestas Back por casa y día de la semana elegida, leídas de la pestaña Apuestas. <b style="color:#4dd8ff">O</b> = apuesta de oferta · <b style="color:#2fd27f">F</b> = freebet realizada · <b style="color:#f5ff00">R</b> = dinero real: apuesta sin oferta (O-000 / O-00A). “-” = ninguna. Saldo teórico = lo que debería haber en la casa según nuestras apuestas. Saldo retenido = dinero de esa casa bloqueado ahora en apuestas pendientes (back con dinero real y riesgo del lay; las freebets no retienen). Con los botones de arriba puedes ver semanas anteriores. Resultado neto = lo que ganamos o perdemos con esa casa (apuestas liquidadas, Betfair incluida; sin bonos ni ajustes). Apostado = dinero real en apuestas de oferta y sin oferta (sin freebets).</div>
-<div id="rep" hidden><h2>Reparto neto</h2><div class="rep" id="repg"></div><div class="foot" id="repf"></div></div>
 <h2>Balance global</h2>
 <div class="kpis" id="rkpis"></div>
+<div id="rep" hidden><h2>Reparto neto</h2><div class="rep" id="repg"></div><div class="foot" id="repf"></div></div>
 <h2>Balance de los últimos 3 meses</h2>
 <div class="mgrid" id="rmeses"></div>
 <h2>Estado de las casas</h2>
@@ -627,6 +627,8 @@ const T=RS.tot||{},g=k=>{const key=Object.keys(T).find(x=>x.toLowerCase().starts
 sub.textContent="Estado global de tus ganancias · año "+(RS.anio||"");
 const neto=g("BENEFICIO NETO");
 const cards=[["Beneficio neto",rf(neto,1),rc(neto),1],["Beneficio de apuestas liquidadas",rf(g("Beneficio de apuestas"),1),rc(g("Beneficio de apuestas")),0],["Bonos y ajustes",rf(g("Bonos en efectivo"),1),rc(g("Bonos en efectivo")),0],["Esperado en ofertas en curso",rf(g("Beneficio esperado"),1),rc(g("Beneficio esperado")),0],["Total ingresado",rf(g("Total ingresado")),"",0],["Total retirado",rf(g("Total retirado")),"",0],["Saldo teórico en casas",rf(g("Saldo teórico")),"",0],["Bloqueado en pendientes",rf(g("Dinero bloqueado")),"neg",0]];
+const NOMJ=PROF!=="mijita"&&PROF!=="x"&&PROF!=="";
+if(NOMJ){const cap=rn(RS.capital)>0?rn(RS.capital):1000;cards.length=0;cards.push(["Revolut inicial",rf(cap+neto),rc(neto),1],["Beneficio neto",rf(neto,1),rc(neto),0])}
 document.getElementById("rkpis").innerHTML=cards.map(c=>`<div class="kpi" style="cursor:default${c[3]?";border-color:var(--acc)":""}"><b class="${c[2]}">${c[0]=="Bloqueado en pendientes"?rf(g("Dinero bloqueado")):c[1]}</b><span>${c[0]}</span></div>`).join("");
 // meses
 const M=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],NM=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],now=new Date(),cm=now.getMonth();
