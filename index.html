@@ -561,7 +561,7 @@ no:'<svg viewBox="0 0 48 48" fill="none" stroke="#ff5d6c" stroke-width="3" strok
 function repFit(){const g=document.getElementById("repg");if(!g)return;const f=g.querySelector(".rm");if(!f){g.style.maxHeight="";return}g.style.maxHeight="";const h=f.offsetHeight;if(h>0)g.style.maxHeight=(h+2)+"px"}
 window.addEventListener("resize",()=>{try{repFit()}catch(e){}});
 function repDraw(){
-const R=document.getElementById("rep"),show_=PROF!=="x"&&PROF!=="";R.hidden=!show_;if(!show_)return;const MJ=PROF==="mijita";const SH=MJ?[0,80,20]:(PROF==="gonzalo"?[40,45,15]:[40,40,20]);const pc=n=>n+" %";
+const R=document.getElementById("rep"),show_=PROF!=="x"&&PROF!=="";R.hidden=!show_;if(!show_)return;const MJ=PROF==="mijita";const SH=MJ?[0,80,20]:(PROF==="gonzalo"?[40,45,15]:PROF==="monica"?[30,50,20]:[40,40,20]);const pc=n=>n+" %";
 const p=PROFS[PROF]||"Perfil",now=new Date(),curK=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0"),NM=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 const prof={};const mk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
 (AP||[]).forEach(r=>{if(!apDone(r))return;const d=apDate(r[13]);if(!d)return;const k=mk(d);prof[k]=(prof[k]||0)+apN(r[16])});
