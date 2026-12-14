@@ -438,23 +438,8 @@ var OA_TAGMAP={};OA_TAGS.forEach(t=>OA_TAGMAP[t[0]]=t);
 function oaDt2(s){const m=/(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(String(s||""));return m?new Date(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0)):null}
 function oaGroupsOf(id){const rows=(OA_X[id]||[]).slice().sort((a,b)=>a.row-b.row),G=[];let cur=null;
 rows.forEach(r=>{if(r.g=="Back"&&cur&&/freebet/i.test(cur.back.h)&&!/freebet/i.test(r.h)&&r.d===cur.back.d){cur.lays.push(r)}else if(r.g=="Back"){cur={back:r,lays:[]};G.push(cur)}else if(r.g=="Lay"&&cur)cur.lays.push(r)});return G}
-function oaTag(id){const d=oaInfo(id)||{},ep=d.ep||"",G=oaGroupsOf(id);
-if(d.estado=="D")return"descartada";
-if(ep=="Always ON"||/^O-000S?$/.test(id)||(d.tipo||"")=="Activación")return"always";
-if(ep=="Oferta completada")return"completada";
-const placed=g=>g.back.k!="Liquidada"&&g.back.k!="Propuesta";
-const exempt=g=>/sin cobertura asumida|sin lay|sin cubrir|descuadr|se queda así|no se iguala/i.test(g.back.nt||"");
-const matched=l=>l.k=="Liquidada"||(l.k=="Pendiente"&&!/igualar/i.test(l.k));
-if(G.some(g=>placed(g)&&!exempt(g)&&!g.lays.some(matched)))return"sin_cob";
-const nw=Date.now();
-const waiting=G.some(g=>placed(g)&&g.lays.concat([g.back]).some(r=>r.k!="Liquidada")&&(()=>{const t=oaDt2(g.back.b);return !t||t.getTime()+105*60000>nw})());
-if(waiting)return"esperando";
-const isBo=g=>!/freebet/i.test(g.back.h)&&/profit boost/i.test(g.back.e);
-const used=G.filter(g=>/freebet/i.test(g.back.h)||isBo(g)).length,gen=Math.round(oaN(d.free)||0);
-const anyLiq=G.some(g=>g.back.k=="Liquidada");
-if(ep=="Esperando freebet"||(anyLiq&&gen>used))return"recompensa";
-if(!G.some(g=>g.back.k!="Propuesta"))return"por_empezar";
-return"en_curso"}
+var OA_EP2KEY={"Por empezar":"por_empezar","Sin cobertura":"sin_cob","Esperando partido":"esperando","En curso":"en_curso","Recompensa por usar":"recompensa","Completada":"completada","Descartada":"descartada","Always ON":"always"};
+function oaTag(id){const d=oaInfo(id)||{};return OA_EP2KEY[d.ep]||"en_curso"}
 function oaCdHtml(id){const t=oaTag(id),T=OA_TAGMAP[t],d=oaInfo(id)||{},pp=d.pp||"";
 let h=`<span class="oa-cd ${T[2]}" title="${T[3]}">${T[1]}</span>`;
 if(t!="completada"&&t!="descartada"&&t!="always"&&pp&&new Date(pp)-Date.now()>0)h+=`<span class="oa-cd" data-dl="${pp}" title="Tiempo hasta el próximo plazo pendiente (según la hoja)"></span>`;
