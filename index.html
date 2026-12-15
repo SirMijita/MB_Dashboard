@@ -674,7 +674,7 @@ const KN=["Apuesta de oferta","Freebet realizada","Apuesta sin oferta (dinero re
 const imp={},impS={},cnt={};(AP||[]).forEach(r=>{if(String(r[6]).trim().toLowerCase()!=="back")return;const d=apDate(r[0]);if(!d)return;const i=idx[key(d)];if(i===undefined)return;const fb=/freebet/i.test(r[7]||"");const k=fb?1:/^O-00[0A]$/.test(String(r[2]))?2:0;const c=r[5];(cnt[c]=cnt[c]||new Array(21).fill(0))[i*3+k]++;if(!fb){if(k===2)impS[c]=(impS[c]||0)+apN(r[8]);else imp[c]=(imp[c]||0)+apN(r[8])}});
 const saldo={},neto={};((typeof RS!=="undefined"&&RS&&RS.casas)||[]).forEach(r=>{saldo[r[0]]=rn(r[9]);neto[r[0]]=rn(r[6])});
 const ret={};(AP||[]).forEach(r=>{if(apDone(r)||/propuesta/i.test(r[10]||""))return;const v=apN(r[14]);if(v>0)ret[r[5]]=(ret[r[5]]||0)+v});
-const names=Object.keys(saldo);Object.keys(ret).forEach(c=>{if(!names.includes(c))names.push(c)});Object.keys(cnt).forEach(c=>{if(!names.includes(c))names.push(c)});
+const cerr={};((typeof RS!=="undefined"&&RS&&RS.casas)||[]).forEach(r=>{if(String(r[1]).trim().toLowerCase()==="no")cerr[r[0]]=1});const names=Object.keys(saldo).filter(c=>!cerr[c]||Math.abs(saldo[c]||0)>0.005||Math.abs(neto[c]||0)>0.005);Object.keys(ret).forEach(c=>{if(!names.includes(c))names.push(c)});Object.keys(cnt).forEach(c=>{if(!names.includes(c))names.push(c)});
 const sum=a=>(a||[]).reduce((p,q)=>p+q,0);
 const rows=names.slice().sort((a,b)=>(sum(cnt[b])-sum(cnt[a]))||((saldo[b]||0)-(saldo[a]||0)));
 const tdi=WOFF===0?wd:-1;
